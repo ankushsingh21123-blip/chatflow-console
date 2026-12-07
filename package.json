@@ -1,0 +1,10 @@
+{
+  "name": "chatflow-console",
+  "version": "1.0.0",
+  "description": "Chat automation console: contacts, keyword auto-replies, campaigns, stats. Express + MongoDB + React.",
+  "main": "api/index.js",
+  "scripts": { "start": "node src/server.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.19.2", "mongodb": "^6.8.0" },
+  "devDependencies": { "mongodb-memory-server": "^10.0.0", "supertest": "^7.0.0" }
+}
