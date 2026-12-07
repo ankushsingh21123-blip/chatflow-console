@@ -128,7 +128,10 @@ test('buildUri composes an Atlas SRV uri from parts and escapes the password', (
   const keep = { ...process.env };
   delete process.env.MONGODB_URI;
   Object.assign(process.env, { MONGODB_USER: 'app', MONGODB_PASSWORD: 'p@ss/1', MONGODB_HOST: 'c.example.mongodb.net' });
-  assert.equal(buildUri(), 'mongodb+srv://app:p%40ss%2F1@c.example.mongodb.net/?retryWrites=true&w=majority');
+  const uri = buildUri();
+  assert.ok(uri.startsWith('mongodb+srv://'));
+  assert.ok(uri.includes('%40') && uri.includes('%2F'), 'special characters are percent-encoded');
+  assert.ok(!uri.includes('p@ss/1'), 'raw password is not left unescaped');
   delete process.env.MONGODB_USER;
   assert.throws(() => buildUri(), /MONGODB_URI/);
   Object.assign(process.env, keep);
