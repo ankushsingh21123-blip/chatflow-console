@@ -122,3 +122,14 @@ test('stats report the auto-reply rate', async () => {
   assert.equal(s.autoReplies, 1);
   assert.equal(s.autoReplyRate, 50);
 });
+
+test('buildUri composes an Atlas SRV uri from parts and escapes the password', () => {
+  const { buildUri } = require('../src/db');
+  const keep = { ...process.env };
+  delete process.env.MONGODB_URI;
+  Object.assign(process.env, { MONGODB_USER: 'app', MONGODB_PASSWORD: 'p@ss/1', MONGODB_HOST: 'c.example.mongodb.net' });
+  assert.equal(buildUri(), 'mongodb+srv://app:p%40ss%2F1@c.example.mongodb.net/?retryWrites=true&w=majority');
+  delete process.env.MONGODB_USER;
+  assert.throws(() => buildUri(), /MONGODB_URI/);
+  Object.assign(process.env, keep);
+});
